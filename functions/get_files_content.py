@@ -1,4 +1,5 @@
 import os
+from google.genai import types
 def get_file_content(working_directory, file_path):
     try:
         abs_working_dir = os.path.abspath(working_directory)
@@ -14,3 +15,17 @@ def get_file_content(working_directory, file_path):
             return text
     except Exception as e:
         return f"Error: {e}"
+    
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "directory": types.Schema(
+                type=types.Type.STRING,
+                description="",
+            ),
+        },
+    ),
+)
