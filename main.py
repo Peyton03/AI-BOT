@@ -1,7 +1,8 @@
 import os
 import argparse
-from google.genai import types
-from dotenv import load_dotenv
+from prompts import system_prompt
+from google.genai import types # pyright: ignore[reportMissingImports]
+from dotenv import load_dotenv # pyright: ignore[reportMissingImports]
 from google import genai
 def main():
     load_dotenv()
@@ -16,7 +17,9 @@ def main():
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
         model= "gemini-2.5-flash",
-        contents= messages)
+        contents= messages,
+        config=types.GenerateContentConfig(system_instruction=system_prompt, temperature=0)
+    )
     
     if response.usage_metadata is None:
         raise RuntimeError("usage_metadata not found")
