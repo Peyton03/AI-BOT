@@ -21,9 +21,13 @@ schema_write_file = types.FunctionDeclaration(
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "directory": types.Schema(
+            "file_path": types.Schema(
                 type=types.Type.STRING,
-                description="",
+                description="A path pointing to a file, thats relative to the working directory",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="the text or data the wil be written on to the file, it overwrites any current content",
             ),
         },
     ),

@@ -35,14 +35,22 @@ def run_python_file(working_directory, file_path, args=None):
     
 schema_run_python_file = types.FunctionDeclaration(
     name="run_python_file",
-    description="",
+    description="Checks and runs the python files then strings them together to formulate a result",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "directory": types.Schema(
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="A path pointing to a file(in this case a py file), thats relative to the working directory",
+            ),
+            "args": types.Schema(
                 type=types.Type.ARRAY,
-                description="",
+                description="the arguments meant to be passed into the functions",
+                items=types.Schema(
+                    type=types.Type.STRING,
+                ),
             ),
         },
+        required=["file_path"],
     ),
 )
