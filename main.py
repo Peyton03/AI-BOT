@@ -5,6 +5,7 @@ from google.genai import types # pyright: ignore[reportMissingImports]
 from dotenv import load_dotenv # pyright: ignore[reportMissingImports]
 from google import genai
 from call_function import available_functions
+from call_function import call_function
 def main():
     load_dotenv()
     api_key = os.environ.get("GEMINI_API_KEY")
@@ -35,7 +36,18 @@ def main():
     if response.function_calls is None:
         print(response.text)
     else:
+        function_responses = []
         for fc in response.function_calls:
-            print(f"Calling function: {fc.name}({fc.args})")
+            function_call_result = call_function(fc, args.verbose)
+            if not function_call_result.parts:
+                raise Exception("types content is empty")
+            if function_call_result.parts[0].function_response is None:
+                raise Exception("function_call_result.parts[0].function_response is none")
+            if function_call_result.parts[0].function_response.response is None:
+                raise Exception("function_call_result.parts[0].function_response.response is none")
+            function_responses.append(function_call_result.parts[0])
+            if args.verbose:
+                print(f"-> {function_call_result.parts[0].function_response.response}")
+            
 if __name__ == "__main__":
     main()
